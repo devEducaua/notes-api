@@ -9,6 +9,6 @@ export class DomainError extends Error {
 export class AuthError extends Error {
     constructor(message: string) {
         super(message);
-        this.name = "DomainError";
+        this.name = "AuthError";
     }
 }
