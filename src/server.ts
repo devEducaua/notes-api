@@ -1,5 +1,6 @@
-import { Context, Hono, Next } from "hono";
+import { Hono } from "hono";
 import { logger } from "hono/logger";
+import { jwt } from "hono/jwt";
 import * as userController from "./users/userController";
 import * as noteController from "./notes/noteController";
 import * as authController from "./auth/authController";
@@ -20,6 +21,10 @@ app.onError((err, c) => {
 
     return c.json({ message: "internal server error" }, 500);
 })
+
+app.use("/notes", jwt({
+    secret: process.env.JWT!
+}))
 
 app.route("/users", userController.default);
 app.route("/notes", noteController.default);
